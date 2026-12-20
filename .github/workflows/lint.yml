@@ -5,6 +5,9 @@ on:
     branches: [main]
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   lint-and-test:
     runs-on: ubuntu-latest
@@ -13,7 +16,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Run unit tests
+      - name: Run harness unit tests
         run: python3 -m unittest discover -s tests -v
-      - name: Run deterministic skill linter
-        run: python3 scripts/lint_skills.py
+      - name: Run bundled skill script tests
+        run: python3 -m unittest discover -s skills/record-decision/scripts -v
+      - name: Run deterministic skill linter (strict README sync)
+        run: python3 scripts/lint_skills.py --strict-readme

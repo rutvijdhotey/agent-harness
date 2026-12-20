@@ -10,10 +10,8 @@ import sys
 
 MAX_SKILL_LINES = 80
 
-# Terms that indicate project-, user-, or vendor-specific leakage.
+# Generic terms that indicate model- or platform-specific leakage.
 FORBIDDEN_TERMS: list[tuple[str, re.Pattern[str]]] = [
-    ("Notebound", re.compile(r"\bnotebound\b", re.IGNORECASE)),
-    ("Rutvij", re.compile(r"\brutvij\b", re.IGNORECASE)),
     ("Opus", re.compile(r"\bopus\b", re.IGNORECASE)),
     ("Sonnet", re.compile(r"\bsonnet\b", re.IGNORECASE)),
     ("Haiku", re.compile(r"\bhaiku\b", re.IGNORECASE)),
@@ -60,23 +58,47 @@ def _check_links(md_path: Path, repo_root: Path) -> list[str]:
         if not target_no_anchor:
             continue
         resolved = (md_path.parent / target_no_anchor).resolve()
-        if not resolved.exists():
-            rel = md_path.relative_to(repo_root)
+        rel = md_path.relative_to(repo_root)
+        if not resolved.is_relative_to(repo_root):
+            errors.append(f"{rel}: link escapes repo root -> {target}")
+        elif not resolved.exists():
             errors.append(f"{rel}: broken link -> {target}")
     return errors
 
 
-def _check_forbidden_terms(md_path: Path, repo_root: Path) -> list[str]:
+def _check_forbidden_terms(
+    md_path: Path,
+    repo_root: Path,
+    extra_terms: list[tuple[str, re.Pattern[str]]] | None = None,
+) -> list[str]:
     errors: list[str] = []
     text = md_path.read_text(encoding="utf-8")
     rel = md_path.relative_to(repo_root)
-    for label, pattern in FORBIDDEN_TERMS:
+    terms = list(FORBIDDEN_TERMS) + (extra_terms or [])
+    for label, pattern in terms:
         if pattern.search(text):
             errors.append(f"{rel}: forbidden project/model-specific term '{label}'")
     return errors
 
 
-def lint_repo(repo_root: Path, *, strict_readme: bool = False) -> list[str]:
+def _load_extra_terms(path: Path | None) -> list[tuple[str, re.Pattern[str]]]:
+    if path is None:
+        return []
+    terms: list[tuple[str, re.Pattern[str]]] = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        word = line.strip()
+        if not word or word.startswith("#"):
+            continue
+        terms.append((word, re.compile(rf"\b{re.escape(word)}\b", re.IGNORECASE)))
+    return terms
+
+
+def lint_repo(
+    repo_root: Path,
+    *,
+    strict_readme: bool = False,
+    extra_forbidden: list[tuple[str, re.Pattern[str]]] | None = None,
+) -> list[str]:
     errors: list[str] = []
     repo_root = repo_root.resolve()
 
@@ -121,14 +143,14 @@ def lint_repo(repo_root: Path, *, strict_readme: bool = False) -> list[str]:
                     errors.append(f"skills/{entry.name}/SKILL.md: frontmatter missing 'description'")
 
             errors.extend(_check_links(skill_md, repo_root))
-            errors.extend(_check_forbidden_terms(skill_md, repo_root))
+            errors.extend(_check_forbidden_terms(skill_md, repo_root, extra_forbidden))
 
             # Check reference markdown files too
             refs_dir = entry / "references"
             if refs_dir.exists():
                 for ref_md in sorted(refs_dir.rglob("*.md")):
                     errors.extend(_check_links(ref_md, repo_root))
-                    errors.extend(_check_forbidden_terms(ref_md, repo_root))
+                    errors.extend(_check_forbidden_terms(ref_md, repo_root, extra_forbidden))
 
             if entry.name not in readme_skill_links:
                 errors.append(
@@ -151,7 +173,7 @@ def lint_repo(repo_root: Path, *, strict_readme: bool = False) -> list[str]:
             if md_file.name == "README.md":
                 continue
             errors.extend(_check_links(md_file, repo_root))
-            errors.extend(_check_forbidden_terms(md_file, repo_root))
+            errors.extend(_check_forbidden_terms(md_file, repo_root, extra_forbidden))
 
     return errors
 
@@ -169,8 +191,15 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="Fail if README.md links to any skill folder that does not yet exist.",
     )
+    parser.add_argument(
+        "--extra-forbidden-file",
+        type=Path,
+        default=None,
+        help="Optional newline-delimited file of additional forbidden terms.",
+    )
     args = parser.parse_args(argv)
-    errors = lint_repo(args.root, strict_readme=args.strict_readme)
+    extra_terms = _load_extra_terms(args.extra_forbidden_file)
+    errors = lint_repo(args.root, strict_readme=args.strict_readme, extra_forbidden=extra_terms)
     if errors:
         for err in errors:
             print(f"ERROR: {err}", file=sys.stderr)

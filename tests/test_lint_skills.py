@@ -1,5 +1,7 @@
 """Unit tests for scripts/lint_skills.py (Layer 1 deterministic skill linter)."""
 
+from collections import Counter
+import json
 from pathlib import Path
 import tempfile
 import unittest
@@ -102,11 +104,24 @@ class LintSkillsTest(unittest.TestCase):
             _write(
                 root,
                 "skills/demo/SKILL.md",
-                "---\nname: demo\ndescription: Leaked term.\n---\nUse Opus on Notebound with docs.py.\n",
+                "---\nname: demo\ndescription: Leaked term.\n---\nUse Opus with docs.py.\n",
             )
             errors = lint_skills.lint_repo(root)
-            self.assertTrue(any("notebound" in e.lower() for e in errors), errors)
+            self.assertTrue(any("docs.py" in e.lower() for e in errors), errors)
             self.assertTrue(any("opus" in e.lower() for e in errors), errors)
+
+    def test_link_escaping_repo_root_fails(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "repo"
+            root.mkdir()
+            self._make_valid_repo(root)
+            _write(
+                root,
+                "skills/demo/SKILL.md",
+                "---\nname: demo\ndescription: Escaping link.\n---\nSee [etc](/etc/hosts).\n",
+            )
+            errors = lint_skills.lint_repo(root)
+            self.assertTrue(any("escapes repo root" in e.lower() for e in errors), errors)
 
     def test_skill_missing_from_readme_fails(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -132,6 +147,22 @@ class LintSkillsTest(unittest.TestCase):
             self.assertEqual(lint_skills.lint_repo(root, strict_readme=False), [])
             strict_errors = lint_skills.lint_repo(root, strict_readme=True)
             self.assertTrue(any("ghost" in e.lower() for e in strict_errors), strict_errors)
+
+    def test_live_repo_passes_strict_lint_and_routing_coverage(self) -> None:
+        errors = lint_skills.lint_repo(REPO_ROOT, strict_readme=True)
+        self.assertEqual(errors, [])
+
+        routing_path = REPO_ROOT / "tests" / "routing_cases.json"
+        data = json.loads(routing_path.read_text(encoding="utf-8"))
+        actual_skills = {
+            p.name
+            for p in (REPO_ROOT / "skills").iterdir()
+            if p.is_dir() and not p.name.startswith(".")
+        }
+        counts = Counter(case["expected_skill"] for case in data["cases"])
+        self.assertEqual(set(counts.keys()), actual_skills)
+        for skill, count in counts.items():
+            self.assertGreaterEqual(count, 2, f"Expected >=2 routing cases for {skill}")
 
 
 if __name__ == "__main__":

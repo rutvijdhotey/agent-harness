@@ -31,21 +31,21 @@ Every harness job has **one owner**, cherry-picked and generalized from battle-t
 
 | Stage | Skill | One-liner | Status |
 |---|---|---|---|
-| **1. Orient** | [`recall`](skills/recall/SKILL.md) | Read-only re-orientation ("Where are we? / What's next?") from git, PRs, and project state. | Planned |
-| **2. Align & Design** | [`grill-me`](skills/grill-me/SKILL.md) | Interview through the design tree one question at a time, challenging against existing docs and code. | Planned |
-| | [`record-decision`](skills/record-decision/SKILL.md) | Record architecture and design decisions atomically in the repo's decision log (D-rows, ADRs, or fallback). | Planned |
-| **3. Plan** | [`to-tickets`](skills/to-tickets/SKILL.md) | Slice a plan or feature request into thin, verifiable, dependency-ordered tickets for approval before coding. | Planned |
-| **4. Build** | [`tdd`](skills/tdd/SKILL.md) | Strict red-green-refactor test-first implementation loop. | Planned |
-| | [`build-tickets`](skills/build-tickets/SKILL.md) | Execute approved tickets one by one with subagent isolation and clean per-ticket commits. | Planned |
-| | [`debug`](skills/debug/SKILL.md) | Root-cause systematic debugging — reproduce, isolate, and prove the fix before patching. | Planned |
-| **5. Verify & Review** | [`verify`](skills/verify/SKILL.md) | Evidence-before-assertions verification: tests, build, portable Mermaid diagrams, and UI visual checks. | Planned |
-| | [`code-review`](skills/code-review/SKILL.md) | Fresh-context 2-stage review (spec + adversarial failure modes + security) and rigorous feedback handling. | Planned |
-| **6. Async & Session** | [`handoff`](skills/handoff/SKILL.md) | Save session state cleanly and write a compact (<1,200-char) prompt for the next chat. | Planned |
-| | [`unattended-run`](skills/unattended-run/SKILL.md) | Run multi-tier batches while away with explicit skip lists, per-tier PRs, and a mobile-friendly report. | Planned |
-| | [`overnight-build`](skills/overnight-build/SKILL.md) | Build queued self-contained tasks autonomously into draft PRs within a budget and review-fix loop. | Planned |
-| **7. Maintain & Learn** | [`learn`](skills/learn/SKILL.md) | Turn one mistake into a permanent prevention (preferring a test/hook/script over more prose). | Planned |
-| | [`ai-usage-review`](skills/ai-usage-review/SKILL.md) | Hybrid script + rubric retrospective measuring human steering time, rework, and skill outcomes. | Planned |
-| | [`bootstrap-harness`](skills/bootstrap-harness/SKILL.md) | Audit an existing repo or scaffold a new one with pre-commit checks, git guardrails, and baseline docs. | Planned |
+| **1. Orient** | [`recall`](skills/recall/SKILL.md) | Read-only re-orientation ("Where are we? / What's next?") from git, PRs, and project state. | Ready |
+| **2. Align & Design** | [`grill-me`](skills/grill-me/SKILL.md) | Interview through the design tree one question at a time, challenging against existing docs and code. | Ready |
+| | [`record-decision`](skills/record-decision/SKILL.md) | Record architecture and design decisions atomically in the repo's decision log (D-rows, ADRs, or fallback). | Ready |
+| **3. Plan** | [`to-tickets`](skills/to-tickets/SKILL.md) | Slice a plan or feature request into thin, verifiable, dependency-ordered tickets for approval before coding. | Ready |
+| **4. Build** | [`tdd`](skills/tdd/SKILL.md) | Strict red-green-refactor test-first implementation loop. | Ready |
+| | [`build-tickets`](skills/build-tickets/SKILL.md) | Execute approved tickets one by one with subagent isolation and clean per-ticket commits. | Ready |
+| | [`debug`](skills/debug/SKILL.md) | Root-cause systematic debugging — reproduce, isolate, and prove the fix before patching. | Ready |
+| **5. Verify & Review** | [`verify`](skills/verify/SKILL.md) | Evidence-before-assertions verification: tests, build, portable Mermaid diagrams, and UI visual checks. | Ready |
+| | [`code-review`](skills/code-review/SKILL.md) | Fresh-context 2-stage review (spec + adversarial failure modes + security) and rigorous feedback handling. | Ready |
+| **6. Async & Session** | [`handoff`](skills/handoff/SKILL.md) | Save session state cleanly and write a compact (<1,200-char) prompt for the next chat. | Ready |
+| | [`unattended-run`](skills/unattended-run/SKILL.md) | Run multi-tier batches while away with explicit skip lists, per-tier PRs, and a mobile-friendly report. | Ready |
+| | [`overnight-build`](skills/overnight-build/SKILL.md) | Build queued self-contained tasks autonomously into draft PRs within a budget and review-fix loop. | Ready |
+| **7. Maintain & Learn** | [`learn`](skills/learn/SKILL.md) | Turn one mistake into a permanent prevention (preferring a test/hook/script over more prose). | Ready |
+| | [`ai-usage-review`](skills/ai-usage-review/SKILL.md) | Hybrid script + rubric retrospective measuring human steering time, rework, and skill outcomes. | Ready |
+| | [`bootstrap-harness`](skills/bootstrap-harness/SKILL.md) | Audit an existing repo or scaffold a new one with pre-commit checks, git guardrails, and baseline docs. | Ready |
 
 ---
 
@@ -62,6 +62,9 @@ Every harness job has **one owner**, cherry-picked and generalized from battle-t
 Every change to `principles/`, `playbooks/`, or `skills/` is checked by the deterministic linter:
 
 ```bash
-python3 -m unittest discover -s tests
-python3 scripts/lint_skills.py
+python3 -m unittest discover -s tests -v
+python3 -m unittest discover -s skills/record-decision/scripts -v
+python3 scripts/lint_skills.py --strict-readme
 ```
+
+A 30-prompt trigger-routing answer key lives in [tests/routing_cases.json](tests/routing_cases.json) for Layer 2 LLM routing evaluations.

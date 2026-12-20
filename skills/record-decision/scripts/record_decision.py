@@ -6,12 +6,15 @@ from __future__ import annotations
 import argparse
 from dataclasses import dataclass
 from datetime import date as dt_date
+import os
 from pathlib import Path
 import re
 import sys
+import tempfile
 
 PLACEHOLDER_VALUES = {"tbd", "todo", "n/a", "na", "none", "unknown", "?", "-"}
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+ID_RE = re.compile(r"^[A-Za-z0-9_-]+$")
 HEADING_RE = re.compile(r"^###\s+([A-Za-z0-9_-]+):\s+(.+)$")
 
 
@@ -40,13 +43,24 @@ def _is_missing_or_placeholder(value: str) -> bool:
     return not cleaned or cleaned.lower() in PLACEHOLDER_VALUES
 
 
+def _assert_safe_target(path: Path, root: Path | None = None) -> None:
+    if path.is_symlink():
+        raise ValueError(f"refusing to follow symlink: {path}")
+    if root is not None:
+        resolved_root = root.resolve()
+        resolved_target = path.resolve()
+        if not resolved_target.is_relative_to(resolved_root):
+            raise ValueError(f"target {path} escapes repo root {resolved_root}")
+
+
 def detect_decision_store(repo_root: Path) -> tuple[str, Path]:
     """Auto-detect the repository's decision store."""
+    resolved_root = repo_root.resolve()
     arch_doc = repo_root / "docs" / "ARCHITECTURE.md"
-    if arch_doc.is_file():
+    if not arch_doc.is_symlink() and arch_doc.is_file() and arch_doc.resolve().is_relative_to(resolved_root):
         return "d-row", arch_doc
     adr_dir = repo_root / "docs" / "adr"
-    if adr_dir.is_dir():
+    if not adr_dir.is_symlink() and adr_dir.is_dir() and adr_dir.resolve().is_relative_to(resolved_root):
         return "adr", adr_dir
     return "markdown-log", repo_root / "docs" / "DECISIONS.md"
 
@@ -54,8 +68,23 @@ def detect_decision_store(repo_root: Path) -> tuple[str, Path]:
 def validate_entry(entry: DecisionEntry) -> list[str]:
     """Validate that a DecisionEntry satisfies all required fields."""
     errors: list[str] = []
+    single_line_fields = {
+        "decision_id": entry.decision_id,
+        "title": entry.title,
+        "summary": entry.summary,
+        "cost": entry.cost,
+        "second_best": entry.second_best,
+        "revisit_if": entry.revisit_if,
+        "amends": entry.amends,
+    }
+    for field_name, value in single_line_fields.items():
+        if "\n" in value or "\r" in value:
+            errors.append(f"{field_name} must be a single line (no newlines)")
+
     if not entry.decision_id.strip():
         errors.append("decision_id is required")
+    elif not ID_RE.fullmatch(entry.decision_id.strip()):
+        errors.append(f"decision_id '{entry.decision_id}' must match [A-Za-z0-9_-]+")
     if not entry.title.strip():
         errors.append("title is required")
     if _is_missing_or_placeholder(entry.summary):
@@ -148,8 +177,15 @@ def validate_markdown_log(path: Path) -> list[str]:
     return errors
 
 
-def append_decision(target: Path, entry: DecisionEntry, *, dry_run: bool = False) -> str:
+def append_decision(
+    target: Path,
+    entry: DecisionEntry,
+    *,
+    dry_run: bool = False,
+    root: Path | None = None,
+) -> str:
     """Validate and append a DecisionEntry to target Markdown log (or preview on dry_run)."""
+    _assert_safe_target(target, root=root)
     errors = validate_entry(entry)
     if errors:
         raise ValueError("; ".join(errors))
@@ -170,13 +206,26 @@ def append_decision(target: Path, entry: DecisionEntry, *, dry_run: bool = False
     else:
         separator = "\n" if existing.endswith("\n") else "\n\n"
         content = existing + separator + rendered
-    target.write_text(content, encoding="utf-8")
+
+    tmp_path: Path | None = None
+    try:
+        with tempfile.NamedTemporaryFile(
+            dir=target.parent, delete=False, mode="w", encoding="utf-8"
+        ) as handle:
+            handle.write(content)
+            tmp_path = Path(handle.name)
+        os.replace(tmp_path, target)
+    except Exception:
+        if tmp_path is not None and tmp_path.exists():
+            tmp_path.unlink()
+        raise
     return rendered
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Validate and record Markdown architecture/design decisions.")
     parser.add_argument("--file", type=Path, help="Target Markdown decision log file.")
+    parser.add_argument("--root", type=Path, default=None, help="Optional repo root to enforce path containment.")
     parser.add_argument("--detect-root", type=Path, help="Detect the decision store under this repo root and print it.")
     parser.add_argument("--validate-only", action="store_true", help="Validate an existing decision log file and exit.")
     parser.add_argument("--id", dest="decision_id", default="", help="Decision identifier (e.g., D12 or ADR-004).")
@@ -222,7 +271,7 @@ def main(argv: list[str] | None = None) -> int:
         amends=args.amends,
     )
     try:
-        rendered = append_decision(args.file, entry, dry_run=args.dry_run)
+        rendered = append_decision(args.file, entry, dry_run=args.dry_run, root=args.root)
     except ValueError as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 1
