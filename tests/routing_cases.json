@@ -30,6 +30,8 @@
     {"prompt": "Run an AI usage retrospective over the last two weeks to see where steering time went.", "expected_skill": "ai-usage-review"},
     {"prompt": "Review our recent sessions and git rework to find what should become a hook or skill.", "expected_skill": "ai-usage-review"},
     {"prompt": "Audit this existing repo and set up pre-commit checks, git guardrails, and AGENTS.md.", "expected_skill": "bootstrap-harness"},
-    {"prompt": "Onboard this new project with our baseline harness checks and state docs.", "expected_skill": "bootstrap-harness"}
+    {"prompt": "Onboard this new project with our baseline harness checks and state docs.", "expected_skill": "bootstrap-harness"},
+    {"prompt": "Unslop this README draft and cut all the AI-sounding filler.", "expected_skill": "unslop"},
+    {"prompt": "Tighten this PR description and make the prose sound direct and human.", "expected_skill": "unslop"}
   ]
 }
