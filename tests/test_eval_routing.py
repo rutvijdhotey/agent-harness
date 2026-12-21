@@ -13,9 +13,13 @@ import eval_routing  # noqa: E402
 
 
 class EvalRoutingTest(unittest.TestCase):
-    def test_load_skill_catalog_reads_all_15_skills(self) -> None:
+    def test_load_skill_catalog_reads_all_skills(self) -> None:
         catalog = eval_routing.load_skill_catalog(REPO_ROOT / "skills")
-        self.assertEqual(len(catalog), 15)
+        expected_dirs = [
+            p for p in (REPO_ROOT / "skills").iterdir() if p.is_dir() and not p.name.startswith(".")
+        ]
+        self.assertEqual(len(catalog), len(expected_dirs))
+        self.assertGreaterEqual(len(catalog), 15)
         names = {item["name"] for item in catalog}
         self.assertIn("recall", names)
         self.assertIn("handoff", names)
@@ -76,7 +80,10 @@ class EvalRoutingTest(unittest.TestCase):
             )
             self.assertEqual(rc, 0)
             data = json.loads(out_path.read_text(encoding="utf-8"))
-            self.assertEqual(data["total"], 30)
+            expected_cases = json.loads(
+                (REPO_ROOT / "tests" / "routing_cases.json").read_text(encoding="utf-8")
+            )["cases"]
+            self.assertEqual(data["total"], len(expected_cases))
             self.assertIn("accuracy", data)
 
     def test_url_validation_rejects_bad_endpoints(self) -> None:
