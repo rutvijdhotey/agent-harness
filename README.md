@@ -68,4 +68,12 @@ python3 -m unittest discover -s skills/record-decision/scripts -v
 python3 scripts/lint_skills.py --strict-readme
 ```
 
-A 30-prompt trigger-routing answer key lives in [tests/routing_cases.json](tests/routing_cases.json) for Layer 2 LLM routing evaluations.
+A 30-prompt trigger-routing answer key lives in [tests/routing_cases.json](tests/routing_cases.json) for Layer 2 LLM routing evaluations:
+
+```bash
+# Estimate token budget without network calls
+python3 scripts/eval_routing.py --dry-run
+
+# Run against a model backend (gemini, anthropic, or openai-compat)
+GEMINI_API_KEY=... python3 scripts/eval_routing.py --backend gemini --model gemini-2.5-flash
+```
