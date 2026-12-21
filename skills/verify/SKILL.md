@@ -16,6 +16,7 @@ Run every relevant check for the files you touched:
 - **Static checks:** linter, formatter check, and type-checker.
 - **Build:** compile/bundle command if the project has a build step.
 - **Bug fixes:** confirm the failure reproduced (or test failed) before the patch and passes after.
+- **PR & CI checks:** before pushing a follow-up fix to a PR branch, confirm the PR is still `OPEN` (not already merged); after opening or updating a PR, check remote CI (`gh pr checks <n> --watch`) and fix any failure before reporting done (e.g., pushing a test fix to an already-merged PR left a sibling PR red in CI).
 
 Report the **exact command(s)** run and the observed pass/fail result (counts, exit code). If a suite was scoped to a subset, state which subset ran and why.
 
@@ -40,4 +41,5 @@ Always include a **Not verified** list for anything that could not be checked lo
 - [ ] Final edit completed before running verification commands.
 - [ ] Exact test/lint/build commands executed and actual output inspected.
 - [ ] Visual/diagram outputs rendered and inspected (if applicable).
+- [ ] Remote PR CI checks confirmed green after opening or pushing to a PR (if applicable).
 - [ ] Any unchecked surface listed explicitly under **Not verified**.
