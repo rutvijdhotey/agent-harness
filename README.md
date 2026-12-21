@@ -21,7 +21,7 @@ agent-harness/
 |---|---|---|---|
 | **[Principles](principles/README.md)** | 6 timeless quality bars (*encode in structure*, *prove it works*, *model the domain*, etc.) | No | Pulled in on demand by the exact playbook or skill step where they apply |
 | **[Playbooks](playbooks/README.md)** | 6 end-to-end recipes (*new feature*, *bug fix*, *overnight batch*, etc.) | No | Referenced via a 3-line pointer in your repo's `AGENTS.md` / `CLAUDE.md` |
-| **[Skills](skills/README.md)** | 15 focused, single-purpose procedures (~30–60 lines each + `references/` & `scripts/`) | **Yes** | Standard `<skill-name>/SKILL.md` format — copy or symlink directly into any coding agent |
+| **[Skills](skills/README.md)** | 16 focused, single-purpose procedures (~30–60 lines each + `references/` & `scripts/`) | **Yes** | Standard `<skill-name>/SKILL.md` format — copy or symlink directly into any coding agent |
 
 ---
 
@@ -46,6 +46,7 @@ Every harness job has **one owner**, cherry-picked and generalized from battle-t
 | **7. Maintain & Learn** | [`learn`](skills/learn/SKILL.md) | Turn one mistake into a permanent prevention (preferring a test/hook/script over more prose). | Ready |
 | | [`ai-usage-review`](skills/ai-usage-review/SKILL.md) | Hybrid script + rubric retrospective measuring human steering time, rework, and skill outcomes. | Ready |
 | | [`bootstrap-harness`](skills/bootstrap-harness/SKILL.md) | Audit an existing repo or scaffold a new one with pre-commit checks, git guardrails, and baseline docs. | Ready |
+| | [`unslop`](skills/unslop/SKILL.md) | Cut AI writing tells and tighten prose in docs, specs, PR descriptions, or messages. | Ready |
 
 ---
 
