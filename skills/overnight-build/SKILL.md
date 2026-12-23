@@ -24,18 +24,18 @@ Autonomously turn queued, self-contained tasks into small, reviewable **draft PR
 
 - **(a) Implementation details:** decide autonomously; follow repo conventions.
 - **(b) Reversible local design calls:** choose the smallest thing that works and log the decision + **Revisit if…** trigger in the PR body.
-- **(c) Scope, cost, legal, security, auth, migrations, or new dependencies:** **STOP immediately.** Do not guess or improvise — mark the task `BLOCKED` with the exact question and move to the next queued task.
+- **(c) Scope, cost, legal, security, auth, migrations, or new dependencies:** **STOP immediately.** Do not guess or improvise. Mark the task `BLOCKED` with the exact question and move to the next queued task.
 
-## 4. Per-Task Build, Review & Draft PR Loop
+## 4. Per-task build, review, and draft PR loop
 
 1. **Implement test-first** (`tdd`), keeping the diff under ~400 non-test lines.
 2. **Verify** with `verify` after the final edit (full relevant test suite, linter, build, visual checks if applicable).
-3. **Review** with `code-review`: always run Stage 1 (Spec) + Stage 2 (Adversarial), plus Security review whenever triggered. Fix every `Blocker` and `Major` finding before pushing.
-4. **Open a draft PR** using [references/pr-template.md](references/pr-template.md), listing exact verification commands, review outcomes, `(a)/(b)` decisions, and **Not verified** gaps.
+3. **Review** with `code-review`: always run Stage 1 (Spec) and Stage 2 (Adversarial), plus Security review whenever triggered. Fix every `Blocker` and `Major` finding before pushing.
+4. **Open a draft PR** using [references/pr-template.md](references/pr-template.md), listing exact verification commands, review outcomes, `(a)/(b)` decisions, and **Not verified** gaps. Apply `unslop` to the PR description.
 
-## 5. Morning Summary
+## 5. Morning summary
 
-End the run with a concise summary linking:
+End the run with a concise, `unslop`-checked summary linking:
 - Draft PRs opened (with non-test line counts and review status)
 - `changes-requested` PRs updated
 - `BLOCKED` tasks with the exact human decision needed

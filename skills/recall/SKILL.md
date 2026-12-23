@@ -23,11 +23,11 @@ Principle: [guard-context](../../principles/guard-context.md).
    - Active plan or open ticket tables (`docs/plans/*.md`, `TODO.md`)
    - Read only the current-status, active-tickets, and recent-changelog slices.
 
-## Output Format (5-Part Brief)
+## Output format (5-part brief)
 
 Present one concise, scannable brief:
 
-1. **Goal:** current objective or active milestone in 1–2 sentences.
+1. **Goal:** current objective or active milestone in 1 to 2 sentences.
 2. **Done:** recently completed items with short commit hashes (e.g., `a1b2c3d`).
 3. **Left:** remaining open tickets, tasks, or uncommitted local changes.
 4. **Waiting on you:** open PRs needing merge/review, unanswered design decisions, or explicit approvals required.

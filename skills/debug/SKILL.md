@@ -25,9 +25,9 @@ Never apply a speculative fix, silence an error, weaken an assertion, or patch a
 - Use targeted instrumentation or `git bisect` for regressions; change one variable at a time.
 - If a hypothesis is disproved, discard it and form a new one before editing any fix.
 
-### 3. Regression Test & Minimal Fix
+### 3. Regression test and minimal fix
 - Write a failing regression test (via `tdd`) that reproduces the exact bug and fails for the right reason.
-- Apply the minimal root-cause fix — fix the invariant or boundary, not a downstream workaround.
+- Apply the minimal root-cause fix. Fix the invariant or boundary, not a downstream workaround.
 - Confirm the new regression test now passes.
 
 ### 4. Verify & Prevent Recurrence

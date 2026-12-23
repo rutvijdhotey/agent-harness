@@ -15,9 +15,9 @@ Follow [Encode Lessons in Structure](../../principles/encode-in-structure.md): p
 ## Procedure
 
 1. **State what broke and why nothing caught it**
-   Summarize in 2–3 sentences: the failure, the check that should have stopped it, and why that check was missing or bypassed.
+   Summarize in 2 to 3 sentences: the failure, the check that should have stopped it, and why that check was missing or bypassed.
 2. **Search the repo first (`git grep`)**
-   Check whether the rule is already documented in tests, hooks, scripts, skills, or front-door rules. If prose already states the rule and it still failed, do not add more prose — upgrade it to a deterministic check.
+   Check whether the rule is already documented in tests, hooks, scripts, skills, or front-door rules. If prose already states the rule and it still failed, do not add more prose. Upgrade it to a deterministic check.
 3. **Pick the fix location (structure-first hierarchy)**
    Take the first level that fits:
    1. **Test, hook, linter, or script** that fails with a clear fix message. Delete any prose rule it replaces.

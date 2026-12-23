@@ -3,7 +3,7 @@
 - **Status:** Planned
 - **Depends on:** None (or `Ticket 01`, `Ticket 02`)
 - **Risk:** Low | Medium | High *(High if touching auth, storage, deletion, sync, security, or concurrency)*
-- **Target size:** Small (<150 non-test lines) | Medium (150–400 non-test lines)
+- **Target size:** Small (<150 non-test lines) | Medium (150 to 400 non-test lines)
 
 ## What to Build
 

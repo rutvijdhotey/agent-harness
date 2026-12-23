@@ -29,16 +29,16 @@ Check in order and update whichever the repository already uses:
 3. **List open PRs and active branches**
    Include every open PR URL/status and any unpushed local branch so nothing is orphaned.
 4. **Recommend the next model capability tier**
-   Pick one based on the next task — never hardcode vendor model names:
+   Pick one based on the next task. Never hardcode vendor model names:
    - **high-reasoning:** architecture, ambiguous design, tricky debugging, or security/adversarial review.
    - **fast/standard:** well-specified tickets, mechanical edits, docs, or routine test runs.
 5. **Write the paste-ready next-chat prompt (<1,200 chars)**
-   Output a single fenced block containing:
+   Apply `unslop` to the prompt and any handoff note so they stay direct and filler-free. Output a single fenced block containing:
    - Repo, branch, latest commit SHA, and open PR links (if any).
    - Exact file paths or ticket IDs to inspect first.
    - The single next goal, open decisions, and hard constraints.
    - Recommended capability tier (`high-reasoning` or `fast/standard`).
 
-## Optional Auto-Chaining
+## Optional auto-chaining
 
 If your environment supports programmatically starting a follow-up session, read [auto-chain.md](references/auto-chain.md) first (enforces a hard cap of 3 auto-started chats).
