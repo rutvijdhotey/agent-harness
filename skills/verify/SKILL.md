@@ -16,7 +16,7 @@ Run every relevant check for the files you touched:
 - **Static checks:** linter, formatter check, and type-checker.
 - **Build:** compile/bundle command if the project has a build step.
 - **Bug fixes:** confirm the failure reproduced (or test failed) before the patch and passes after.
-- **Real-data dogfood check:** when changing collectors, parsers, aggregators, or CLIs, run the built output against at least one real local repo/input (not just mocked unit tests) and inspect the rendered result (e.g., synthetic tests all assumed `origin/HEAD === main`, missing Notebound's `v2` base branch and 7 already-merged lanes).
+- **Real-data dogfood check:** when changing collectors, parsers, aggregators, or CLIs, run the built output against at least one real local repo/input (not just mocked unit tests), inspect the **rendered user-facing output** (not just raw JSON), and check user-level invariants — e.g., that active items didn't disappear when fixing noisy ones (synthetic tests assumed `origin/HEAD === main`, and a JSON-only dogfood check missed 3 `active: true` chats buried in `standalone`).
 - **PR & CI checks:** before pushing a follow-up fix to a PR branch, confirm the PR is still `OPEN` (not already merged); after opening or updating a PR, check remote CI (`gh pr checks <n> --watch`) and fix any failure before reporting done (e.g., pushing a test fix to an already-merged PR left a sibling PR red in CI).
 
 Report the **exact command(s)** run and the observed pass/fail result (counts, exit code). If a suite was scoped to a subset, state which subset ran and why.
