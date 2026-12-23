@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
 import sys
 import tempfile
@@ -70,6 +71,40 @@ class RecordDecisionTests(unittest.TestCase):
 
             with self.assertRaises(ValueError):
                 rd.append_decision(target, _sample_entry(decision_id="D1"))
+
+    def test_refuses_a_file_whose_decisions_live_in_a_table(self) -> None:
+        table = "# Arch\n\n| ID | Decision | Status |\n|---|---|---|\n| D1 | x | Decided |\n| **D2** | y | Decided |\n"
+        for decision_id in ("D1", "D3"):
+            for dry_run in (True, False):
+                with self.subTest(decision_id=decision_id, dry_run=dry_run), tempfile.TemporaryDirectory() as tmp:
+                    target = Path(tmp) / "ARCHITECTURE.md"
+                    target.write_text(table, encoding="utf-8")
+                    with self.assertRaisesRegex(ValueError, "table"):
+                        rd.append_decision(target, _sample_entry(decision_id=decision_id), dry_run=dry_run)
+                    self.assertEqual(target.read_text(encoding="utf-8"), table)
+
+    def test_index_table_beside_sections_is_allowed(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp) / "DECISIONS.md"
+            rd.append_decision(target, _sample_entry(decision_id="D1"))
+            text = target.read_text(encoding="utf-8")
+            target.write_text(text + "\n| ID | Title |\n|---|---|\n| D1 | SQLite |\n", encoding="utf-8")
+            rd.append_decision(target, _sample_entry(decision_id="D2"))
+            self.assertIn("### D2:", target.read_text(encoding="utf-8"))
+
+    @unittest.skipIf(os.name == "nt", "POSIX permissions")
+    def test_file_permissions_are_kept(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp) / "DECISIONS.md"
+            old_umask = os.umask(0o022)
+            try:
+                rd.append_decision(target, _sample_entry(decision_id="D1"))
+                self.assertEqual(target.stat().st_mode & 0o777, 0o644)
+                target.chmod(0o664)
+                rd.append_decision(target, _sample_entry(decision_id="D2"))
+                self.assertEqual(target.stat().st_mode & 0o777, 0o664)
+            finally:
+                os.umask(old_umask)
 
     def test_validate_markdown_log_catches_missing_second_best(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

@@ -9,6 +9,7 @@ from datetime import date as dt_date
 import os
 from pathlib import Path
 import re
+import stat
 import sys
 import tempfile
 
@@ -16,6 +17,7 @@ PLACEHOLDER_VALUES = {"tbd", "todo", "n/a", "na", "none", "unknown", "?", "-"}
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 ID_RE = re.compile(r"^[A-Za-z0-9_-]+$")
 HEADING_RE = re.compile(r"^###\s+([A-Za-z0-9_-]+):\s+(.+)$")
+TABLE_ID_RE = re.compile(r"^\s*\|[\s*`~\[]*([A-Za-z]+-?\d+)\b", re.MULTILINE)
 
 
 @dataclass(frozen=True)
@@ -177,6 +179,23 @@ def validate_markdown_log(path: Path) -> list[str]:
     return errors
 
 
+def _ids_only_in_table(text: str, decision_id: str) -> list[str]:
+    """Return IDs of the entry's kind (same letters) that have a table row but no ### section."""
+    prefix = re.match(r"[A-Za-z]*", decision_id.strip()).group(0).lower()
+    sections = {m.group(1) for m in map(HEADING_RE.match, text.splitlines()) if m}
+    return [
+        row_id
+        for row_id in TABLE_ID_RE.findall(text)
+        if row_id not in sections and re.match(r"[A-Za-z]*", row_id).group(0).lower() == prefix
+    ]
+
+
+def _new_file_mode() -> int:
+    umask = os.umask(0)
+    os.umask(umask)
+    return 0o666 & ~umask
+
+
 def append_decision(
     target: Path,
     entry: DecisionEntry,
@@ -197,6 +216,13 @@ def append_decision(
     if dup_re.search(existing):
         raise ValueError(f"decision id '{entry.decision_id.strip()}' already exists in {target}")
 
+    table_ids = _ids_only_in_table(existing, entry.decision_id)
+    if table_ids:
+        raise ValueError(
+            f"{target} keeps its decisions in a table (for example {table_ids[-1]}); "
+            "this script only writes ### sections. Add the table row by hand"
+        )
+
     if dry_run:
         return rendered
 
@@ -214,6 +240,8 @@ def append_decision(
         ) as handle:
             handle.write(content)
             tmp_path = Path(handle.name)
+        # NamedTemporaryFile creates the file as 0600; keep the log's own permissions.
+        os.chmod(tmp_path, stat.S_IMODE(target.stat().st_mode) if target.exists() else _new_file_mode())
         os.replace(tmp_path, target)
     except Exception:
         if tmp_path is not None and tmp_path.exists():
