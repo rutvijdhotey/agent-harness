@@ -4,9 +4,9 @@ Use this recipe when investigating and fixing a broken behavior, regression, or 
 
 ## Steps
 
-1. **Reproduce & isolate (`debug`):**
+1. **Reproduce and isolate (`debug`):**
    - Reproduce the failure with a concrete command or test before touching implementation code.
-   - Trace to the root cause — never patch symptoms blindly.
+   - Trace to the root cause. Never patch symptoms blindly.
 2. **Check ticket threshold:**
    - If the fix is small (no new decision, stays in scope, touches none of auth/storage/deletion/sync/CI/hooks/secrets/build config), fix in place. Otherwise draft a ticket (`to-tickets`) first.
 3. **Fix test-first (`tdd`):**

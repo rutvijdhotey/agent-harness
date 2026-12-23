@@ -27,5 +27,5 @@
 - <Anything that could not be verified locally, or "None">
 
 ## Rollback / Reversibility
-- <How to revert cleanly — e.g., revert single PR commit, no schema/data side effects>
+- <How to revert cleanly, e.g., revert single PR commit, no schema/data side effects>
 ```

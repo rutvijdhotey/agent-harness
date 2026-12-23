@@ -14,7 +14,7 @@ Use these checklists in a fresh, read-only review context. Every finding must ci
 ## Stage 1: Spec & Acceptance Checklist
 
 1. **Ticket / Plan Alignment**
-   - Does the diff implement what the ticket or plan actually asked for — nothing missing and nothing silently added?
+   - Does the diff implement what the ticket or plan actually asked for, with nothing missing and nothing silently added?
    - Are cited architecture/design decisions respected without undocumented deviations?
 2. **Acceptance Criteria Verification**
    - Trace each acceptance criterion in the actual code (not just commit messages or PR descriptions).
@@ -82,8 +82,8 @@ Mandatory whenever a diff touches auth, tokens, secrets, migrations, access rule
 **Stages run:** Stage 1 (Spec) | Stage 2 (Adversarial) | Security
 
 #### Findings
-- **[Blocker] `path/to/file.ext:42`** — <what is wrong & failure scenario>. **Fix:** <concrete change>.
-- **[Major] `path/to/file.ext:88`** — ...
+- **[Blocker] `path/to/file.ext:42`:** <what is wrong and failure scenario>. **Fix:** <concrete change>.
+- **[Major] `path/to/file.ext:88`:** ...
 
 #### Checked & Clean
 - <1-3 brief bullets confirming key areas inspected with no issues>

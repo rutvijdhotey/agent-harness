@@ -6,8 +6,8 @@ Use these definitions when classifying sessions, PRs, and rework events so retro
 
 | Label | Definition | Typical Signals |
 |---|---|---|
-| **Zero-touch** | Clear prompt led directly to a verified, acceptable result. | 0–1 clarifying turns; PR merged or ready without redirection. |
-| **Light steer** | Minor course correction or 1–2 quick answers kept the run on track. | 1–2 human nudges; small review comments fixed cleanly. |
+| **Zero-touch** | Clear prompt led directly to a verified, acceptable result. | 0 to 1 clarifying turns; PR merged or ready without redirection. |
+| **Light steer** | Minor course correction or 1 to 2 quick answers kept the run on track. | 1 to 2 human nudges; small review comments fixed cleanly. |
 | **Heavy steer** | Repeated redirection, repeated mistakes, context resets, or manual takeover. | 3+ corrective turns on the same issue, ignored instructions, or human rewrote the diff. |
 | **Blocked / Abandoned** | Run stopped without usable output due to missing context, tooling failure, or wrong approach. | Unmerged branch discarded or restarted from scratch. |
 
@@ -33,6 +33,6 @@ Tag every revert, fixup commit, post-merge bug fix, reopened ticket, or amended 
 ## 4. Calibration & Sampling Notes
 
 - **Avoid vanity metrics:** raw lines of code, commit count, or tool-call count do not measure effectiveness. Focus on steering burden, defect/rework rate, and cycle time to verified merge.
-- **Sampling large windows:** if a window has >20 sessions, classify **100% of rework/abandoned events** plus a **random sample of 8–10 smooth sessions** so the baseline isn't skewed.
+- **Sampling large windows:** if a window has >20 sessions, classify **100% of rework/abandoned events** plus a **random sample of 8 to 10 smooth sessions** so the baseline isn't skewed.
 - **Missing timestamps or transcripts:** when running in **Git/PR-only fallback**, use PR review-round count and follow-up fixup commits as proxies for steering/rework, and explicitly mark human wall-clock attention time as `Not verified`.
 - **Evidence requirement:** every `Heavy steer`, `Missed` skill, or rework entry in the final report must link to a concrete commit SHA, PR number, or session ID.

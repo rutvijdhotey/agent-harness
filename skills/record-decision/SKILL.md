@@ -20,20 +20,20 @@ Check in order and match the repository's existing format:
 2. **ADRs** in `docs/adr/` (create the next `NNNN-kebab-title.md` file).
 3. **Fallback** `docs/DECISIONS.md` (create a lightweight decision log if neither exists).
 
-## Required Fields
+## Required fields
 
 Every decided item must include:
 
 - **Bold summary** of the decision.
 - **Numbered details** stating concrete mechanics, boundaries, or invariants.
-- **Revisit if…** — an explicit condition that invalidates the choice.
-- **Cost** — what is traded away (complexity, latency, maintenance, or spend).
-- **Second best** — the runner-up option and why it lost.
-- **Status** — `Decided (<YYYY-MM-DD>)` or `Decided (<YYYY-MM-DD>, delegated; user may reopen)`.
+- **Revisit if...:** an explicit condition that invalidates the choice.
+- **Cost:** what is traded away (complexity, latency, maintenance, or spend).
+- **Second best:** the runner-up option and why it lost.
+- **Status:** `Decided (<YYYY-MM-DD>)` or `Decided (<YYYY-MM-DD>, delegated; user may reopen)`.
 
 ## Procedure
 
-1. Confirm the decision meets the threshold and gather all required fields (note any superseded ID if amending an earlier choice).
+1. Confirm the decision meets the threshold, gather all required fields (note any superseded ID if amending an earlier choice), and run `unslop` on the summary and trade-offs.
 2. Validate and preview the entry with [record_decision.py](scripts/record_decision.py) using `--dry-run`:
    ```bash
    python3 scripts/record_decision.py --file docs/DECISIONS.md \
@@ -46,5 +46,5 @@ Every decided item must include:
 
 ## Guardrails
 
-- Never record a decision with missing or placeholder **Second best** or **Revisit if…** fields.
-- Never self-approve delegated decisions that expand scope, cost, security/privacy, or legal posture — confirm those with the human first.
+- Never record a decision with missing or placeholder **Second best** or **Revisit if...** fields.
+- Never self-approve delegated decisions that expand scope, cost, security/privacy, or legal posture. Confirm those with the human first.

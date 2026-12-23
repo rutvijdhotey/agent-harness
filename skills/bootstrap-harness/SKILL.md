@@ -23,9 +23,9 @@ Propose and (with user approval) install deterministic checks:
 - **Git push guardrails:** block direct pushes or force-pushes to protected branches (`main`/`master`), reject `--no-verify` bypasses in agent workflows, and require explicit human confirmation before protected pushes.
 - **Verify the hooks:** run the configured checks once to prove they execute cleanly and fail when given a deliberate violation.
 
-## 3. Lean Front-Door Rules (< 60 Lines)
+## 3. Lean front-door rules (< 60 lines)
 
-Create or trim `AGENTS.md` / `CLAUDE.md` so it stays a concise map (< 60 lines):
+Create or trim `AGENTS.md` / `CLAUDE.md` so it stays a concise map (< 60 lines), and run `unslop` on any prose you write or edit:
 - Core repo commands (test, lint, build) and git/PR policy.
 - Work-lane and ticket-first rule ("no ticket, no build", with small-fix exception).
 - The 3-line playbook pointer:
@@ -35,7 +35,7 @@ Create or trim `AGENTS.md` / `CLAUDE.md` so it stays a concise map (< 60 lines):
   For unattended/overnight runs, read `playbooks/unattended-docs.md` or `playbooks/overnight-batch.md`.
   ```
 
-## 4. Minimal State & Decision Docs (Only If Missing)
+## 4. Minimal state and decision docs (only if missing)
 
 - If the repo already tracks decisions or progress (ADRs, `PROGRESS.md`, `docs/TRACKER.md`, issue tracker), keep and link it.
 - Only if **none** exist, scaffold minimal starter files (e.g., `docs/DECISIONS.md` and `docs/TRACKER.md`) and confirm with the user.

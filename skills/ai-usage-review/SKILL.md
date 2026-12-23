@@ -32,11 +32,11 @@ Classify all rework events and a representative sample of sessions using [refere
 - Never invent or extrapolate metrics not backed by git history, PR threads, or transcripts.
 - Separate **harness/agent defects** from **external requirement changes** so rework rates stay honest.
 
-## 3. Report & Structural Upgrades
+## 3. Report and structural upgrades
 
-1. Write the retrospective using [references/report-template.md](references/report-template.md), citing exact commit SHAs, PR numbers, or session IDs.
-2. Rank the top **1–3 highest-leverage structural upgrades** following the hierarchy in [Encode Lessons in Structure](../../principles/encode-in-structure.md):
+1. Write the retrospective using [references/report-template.md](references/report-template.md), citing exact commit SHAs, PR numbers, or session IDs, then run `unslop` on the report.
+2. Rank the top **1 to 3 highest-leverage structural upgrades** following the hierarchy in [Encode Lessons in Structure](../../principles/encode-in-structure.md):
    - First: deterministic test, linter, type check, or git hook
    - Second: one concise line + failure example in the owning skill
    - Third: front-door rule only if cross-cutting
-3. Hand approved upgrades to `learn` or create concrete follow-up tickets — never end a retrospective with vague advice like "be more careful."
+3. Hand approved upgrades to `learn` or create concrete follow-up tickets. Never end a retrospective with vague advice like "be more careful."

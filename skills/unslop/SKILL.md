@@ -5,28 +5,35 @@ description: Cut AI writing tells and tighten prose in docs, PR descriptions, sp
 
 # Unslop
 
-Edit text to remove AI writing patterns. Scan for the rules below, then rewrite while preserving meaning and intended tone. Adapted from `cursor/plugins` `pstack/unslop`.
+Edit text to remove AI patterns. Scan for the patterns below, then rewrite. Preserve meaning and match the intended tone.
 
-## Rules
+Adapted from `cursor/plugins` `pstack/skills/unslop/SKILL.md`. Rule numbers are stable IDs that other skills can cite; removed rules leave gaps.
 
-1. No trailing "-ing" phrases that add no fact ("highlighting...", "ensuring...").
-2. No vague attributions ("experts believe"). Name the source or delete.
-3. No AI buzzwords: additionally, crucial, delve, enhance, foster, landscape, pivotal, showcase, testament, underscore, vibrant.
-4. Say "is" or "has", not "serves as", "stands as", "boasts", or "features".
-5. No "not just X, but Y". State the point directly.
-6. Do not force ideas into threes.
-7. One name per thing; repeat it instead of rotating synonyms.
-8. No "from X to Y" unless X and Y sit on a real scale.
-9. No em dashes, en dashes, or hyphens used as dashes, and no parentheses in their place. Use a period or a comma.
-10. Use a colon before a list or example, never mid-sentence as a connector.
-11. Do not bold every proper noun or acronym.
-12. No bold label and colon that restates its line ("**Performance:** Performance improved...").
-13. Use sentence case headings, straight quotes, and no decorative emojis.
-14. No chatbot openers or closers ("I hope this helps!", "Great question!"). Respond directly.
-15. Cut filler ("in order to" becomes "to"; delete "it is important to note that").
-16. One hedge at most: "may".
-17. No generic conclusions. State specific plans, mechanisms, or numbers.
-18. Replace abstract metaphor nouns (substrate, wedge, vector, nexus, primitive, paradigm, ratchet, flywheel, north star) with the concrete word.
-19. Say what it does, not how it feels. Cut any sentence that could appear unchanged in another project's docs.
-20. One idea per sentence; active voice; plain words ("use", not "utilize" or "leverage"); cut weak adverbs or use a stronger verb.
-21. Write whole sentences with articles and verbs. Spell out arrows and abbreviations in prose.
+3. No trailing "-ing" phrases that add no fact ("highlighting...", "ensuring...").
+5. No vague attributions ("experts believe"). Name the source or delete.
+7. No AI vocabulary: additionally, crucial, delve, enhance, foster, landscape, pivotal, showcase, testament, underscore, vibrant.
+8. Say "is" or "has", not "serves as", "stands as", "boasts", "features".
+9. No "not just X, but Y". State the point.
+10. Don't force ideas into threes.
+11. One name per thing. Repeat it.
+12. No "from X to Y" unless X and Y sit on a real scale.
+13. No em dashes, en dashes, or hyphens used as dashes, and no parentheses in their place. Use a period or a comma.
+14. A colon goes before a list or an example, never mid-sentence as a connector.
+15. Don't bold every proper noun or acronym.
+16. No bold label and colon that restates its line ("**Performance:** Performance improved..."). A bold lead-in that ends in a period and adds new detail is fine.
+17. Sentence case headings.
+18. No decorative emojis.
+19. Straight quotes.
+20. No chatbot phrases ("I hope this helps!", "Let me know if...").
+22. No praise or agreement openers. Respond directly.
+23. Cut filler. "In order to" becomes "to". Delete "it is important to note that".
+24. One hedge at most: "may".
+25. No generic conclusions. State specific plans or facts.
+26. No abstract metaphor nouns: substrate, wedge, vector, nexus, primitive, harness, surface, scaffolding, paradigm, ratchet, north star, flywheel. Use the concrete word.
+27. Say what it does, not how it feels. Name the mechanism or the number. Cut a sentence that could appear unchanged in another project's docs.
+28. One idea per sentence. Split a sentence the reader has to reread.
+29. Active voice. Name the actor unless it is unknown or doesn't matter.
+30. Cut adverbs or use a stronger verb. Give the number.
+31. Use the plain word: "use", not "utilize" or "leverage".
+32. No metaphor, aphorism, personified code, or figurative verb where a literal phrase exists.
+33. Write whole sentences with their articles and verbs. Spell out arrows and abbreviations.

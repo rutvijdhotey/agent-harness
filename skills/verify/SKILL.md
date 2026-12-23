@@ -32,14 +32,14 @@ Follow [references/visual-checks.md](references/visual-checks.md) for portable r
 
 When you perform the same manual verification step more than once, turn it into a reusable project verification script, test, or CI check (per [Encode Lessons in Structure](../../principles/encode-in-structure.md)) so future sessions verify it with one deterministic command.
 
-## 4. Report Unverified Gaps Explicitly
+## 4. Report unverified gaps explicitly
 
-Always include a **Not verified** list for anything that could not be checked locally (e.g., live third-party APIs, production secrets, physical mobile gestures, hosted renderers). Never omit or soften unverified surfaces.
+Always include a **Not verified** list for anything that could not be checked locally (e.g., live third-party APIs, production secrets, physical mobile gestures, hosted renderers). Never omit or soften unverified items.
 
-## Pre-Claim Checklist
+## Pre-claim checklist
 
 - [ ] Final edit completed before running verification commands.
 - [ ] Exact test/lint/build commands executed and actual output inspected.
 - [ ] Visual/diagram outputs rendered and inspected (if applicable).
 - [ ] Remote PR CI checks confirmed green after opening or pushing to a PR (if applicable).
-- [ ] Any unchecked surface listed explicitly under **Not verified**.
+- [ ] Any unchecked item listed explicitly under **Not verified**.

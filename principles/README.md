@@ -1,8 +1,8 @@
 # Principles
 
-Timeless engineering rules of thumb. **These are NOT registered as agent skills** — they are plain Markdown docs pulled in on demand by the specific playbook or skill step where they apply.
+Timeless engineering rules of thumb. **These are not registered as agent skills.** They are plain Markdown docs pulled in on demand by the specific playbook or skill step where they apply.
 
-Keeping principles out of the skill router prevents context bloat while ensuring the right 1–2 mental models load at the exact moment they matter.
+Keeping principles out of the skill router prevents context bloat while ensuring the right 1 or 2 mental models load at the exact moment they matter.
 
 ## Index
 

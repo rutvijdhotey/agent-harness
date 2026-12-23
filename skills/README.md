@@ -14,12 +14,12 @@ For a new feature, read `playbooks/new-feature.md`; for a bug fix, `playbooks/bu
 For unattended/overnight runs, read `playbooks/unattended-docs.md` or `playbooks/overnight-batch.md`.
 ```
 
-## What Stays Outside `skills/` (Harness Handoffs)
+## What stays outside `skills/` (harness handoffs)
 
 Skills are **inferential guides** (Markdown instructions). Deterministic guardrails and read-only checks belong outside `skills/`:
 
-- **Hooks & computational controls:** git push/force-push guard, pre-commit hooks (format, lint, type-check, tests), security-surface diff detector, render-gate checks.
+- **Hooks and computational controls:** git push/force-push guard, pre-commit hooks (format, lint, type-check, tests), security-sensitive diff detector, render-gate checks.
 - **Read-only reviewer agents:** `spec-reviewer`, `adversarial-reviewer`, `security-reviewer`, `consistency-check`.
 - **Front-door rules (`AGENTS.md` / `CLAUDE.md`):** concise (<60 lines) map covering work lanes, "no ticket, no build" + small-fix gate, git policy, and the playbook pointer above.
 
-See the top-level [README.md](../README.md#skills-catalog) for the full 15-skill table.
+See the top-level [README.md](../README.md#skills-catalog) for the full 16-skill table.
