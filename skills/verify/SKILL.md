@@ -16,7 +16,7 @@ Run every relevant check for the files you touched:
 - **Static checks:** linter, formatter check, and type-checker.
 - **Build:** compile/bundle command if the project has a build step.
 - **Bug fixes:** confirm the failure reproduced (or test failed) before the patch and passes after.
-- **Real-data dogfood check:** when changing collectors, parsers, aggregators, or CLIs, run the built output against at least one real local repo/input (not just mocked unit tests), inspect the **rendered user-facing output** (not just raw JSON), and check user-level invariants — e.g., that active items didn't disappear when fixing noisy ones (synthetic tests assumed `origin/HEAD === main`, and a JSON-only dogfood check missed 3 `active: true` chats buried in `standalone`).
+- **Real-data check:** when changing a collector, parser, aggregator, or CLI, run the built version on at least one real input, not only mocked tests. Inspect the output the user sees, not only the raw JSON, and confirm that nothing they need has disappeared (e.g., a filter for noisy items also hid active ones).
 - **PR & CI checks:** before pushing a follow-up fix to a PR branch, confirm the PR is still `OPEN` (not already merged); after opening or updating a PR, check remote CI (`gh pr checks <n> --watch`) and fix any failure before reporting done (e.g., pushing a test fix to an already-merged PR left a sibling PR red in CI).
 
 Report the **exact command(s)** run and the observed pass/fail result (counts, exit code). If a suite was scoped to a subset, state which subset ran and why.
@@ -41,7 +41,7 @@ Always include a **Not verified** list for anything that could not be checked lo
 
 - [ ] Final edit completed before running verification commands.
 - [ ] Exact test/lint/build commands executed and actual output inspected.
-- [ ] Built CLI/collector/aggregator dogfooded on real local input (if applicable).
+- [ ] Real-data check done for a changed collector, parser, aggregator, or CLI (if applicable).
 - [ ] Visual/diagram outputs rendered and inspected (if applicable).
 - [ ] Remote PR CI checks confirmed green after opening or pushing to a PR (if applicable).
 - [ ] Any unchecked item listed explicitly under **Not verified**.
