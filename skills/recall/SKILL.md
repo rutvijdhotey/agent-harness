@@ -10,14 +10,17 @@ Principle: [guard-context](../../principles/guard-context.md).
 
 ## Hard Rule: Strictly Read-Only
 
-- Do **not** edit files, create commits, switch branches, or mutate remote state.
+- Do **not** edit files, create commits, switch branches, pull, or mutate remote state. `git fetch` is allowed: it updates only the remote-tracking refs.
 - Read targeted slices (recent commits, status sections, latest handoff) instead of dumping full histories or huge docs.
 
 ## Inspection Steps
 
-1. **Git state:** check current branch, working-tree status (`git status --short`), and recent commits (`git log --oneline -n 10`).
-2. **Remote & PRs (when available):** if a remote and CLI (`gh pr list` or equivalent) are available, check open PRs, draft/ready state, and pending review or merge status. Skip cleanly if offline or no CLI is configured.
-3. **Auto-detect project state docs:** look for the first available sources in the repo:
+1. **Fetch first:** run `git fetch <remote>` before you say anything about status. The checkout is only a copy and may be days old.
+   - If the fetch fails, say `STATUS UNKNOWN: <reason>` and stop. Do not answer from the checkout or from memory.
+   - If the repo has no remote, continue and say that the brief covers this checkout only.
+2. **Git state:** check how far the checkout is behind or ahead of the remote default branch (`git rev-list --left-right --count HEAD...<remote>/<default>`), then the current branch, working-tree status (`git status --short`), and recent commits on the remote default branch (`git log --oneline -n 10 <remote>/<default>`).
+3. **PRs:** check open PRs, draft or ready state, and pending review or merge status (`gh pr list` or equivalent). If no CLI is configured or the call fails, say that PR status is unknown.
+4. **Auto-detect project state docs:** look for the first available sources, and read them from the remote default branch (`git show <remote>/<default>:<path>`), not from the checkout:
    - Latest handoff note (`docs/handoffs/*.md` sorted by date/name)
    - Project tracker or progress file (`docs/TRACKER.md`, `PROGRESS.md`, `STATUS.md`)
    - Active plan or open ticket tables (`docs/plans/*.md`, `TODO.md`)
@@ -25,7 +28,7 @@ Principle: [guard-context](../../principles/guard-context.md).
 
 ## Output format (5-part brief)
 
-Present one concise, scannable brief:
+Open with the commit and date of the remote default branch the brief was read from. Then present one concise, scannable brief:
 
 1. **Goal:** current objective or active milestone in 1 to 2 sentences.
 2. **Done:** recently completed items with short commit hashes (e.g., `a1b2c3d`).
